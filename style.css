@@ -17,7 +17,7 @@ body {
   height: 100vh;
 }
 
-#container {
+#calc {
   padding: 5px;
   width: 400px;
   background: #151515;
@@ -53,6 +53,7 @@ body {
 }
 
 #display {
+  display: block;
   background: #0d0d0d;
   color: white;
   font-size: 3rem;
