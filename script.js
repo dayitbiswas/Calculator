@@ -15,7 +15,7 @@ function divide(a, b) {
 }
 
 function operate(op, a, b) {
-  let res;
+  let res = 0;
   switch (op) {
     case 'plus':
       res = add(a, b);
@@ -36,38 +36,80 @@ function operate(op, a, b) {
     default:
       break;
   }
-  return res;
+  return +res.toFixed(6);
 }
 
 let op = '';
 let opn = '';
-let nums = [];
+let a, b;
+let opflag = false;
+let eqflag = false;
+// let nums = [];
 
 const calc = document.querySelector("#calc");
-const display = document.querySelector('#display');
+const display1 = document.querySelector('#display1');
+const display2 = document.querySelector('#display2');
 
 calc.addEventListener("click", (e) => {
   const ops = ['plus', 'minus', 'multiply', 'divide'];
   const btn = e.target.closest('.cell');
   console.log(btn.id);
   if (btn.id == 'clear') {
-    display.textContent = '';
-    nums = [];
+    display1.textContent = '';
+    display2.textContent = '';
+    a = null;
+    b = null;
+    op = null;
   } else if (btn.id == 'delete') {
-    display.textContent = display.textContent.slice(0, -1);
+    display2.textContent = display2.textContent.slice(0, -1);
   } else if (btn.id == 'equal') {
-    const i = display.textContent.indexOf(opn);
-    const b = +display.textContent.slice(i+1);
-    const a = nums.pop();
-    const res = operate(op, a, b);
-    nums.push(res);
-    display.textContent = res;
+    if (typeof a === "number" && typeof b === "number") {
+      if (eqflag == false) {
+        eqflag = true;
+        b = +display2.textContent;
+        const res = operate(op, a, b);
+        b = null;
+        a = null;
+        opflag = false;
+        display2.textContent = res;
+        // if (!isFinite(res)) {
+        //   display2.textContent = "not defined"
+        // }
+        display1.textContent = '';
+      } else {
+        // eqflag = true;
+        // const res = operate(op, a, b);
+        // a = res;
+        // display2.textContent = res;
+      }
+    }
   } else if (ops.includes(btn.id)) {
-    op = btn.id;
-    opn = btn.textContent;
-    const num = +display.textContent;
-    nums.push(num);
-    display.textContent += btn.textContent;
+    if (opflag == false) {
+      b = +display2.textContent;
+      if (typeof a === "number" && typeof b === "number" && eqflag == false) {
+        const res = operate(op, a, b);
+        a = res;
+        display2.textContent = res;
+      }
+      op = btn.id;
+      opn = btn.textContent;
+      opflag = true;
+      eqflag = false;
+      a = +display2.textContent;
+      display1.textContent = display2.textContent + ' ' + btn.textContent;
+    }
+  } else {
+    if (opflag == false && eqflag == false) {
+      eqflag = false;
+      if (btn.id == '.') {
+        if (display2.textContent.includes('.')) return;
+      }
+      display2.textContent += btn.textContent;
+    }
+    else {
+      opflag = false;
+      eqflag = false;
+      display2.textContent = btn.textContent;
+    }
   }
-  else display.textContent += btn.textContent;
 });

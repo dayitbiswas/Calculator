@@ -52,15 +52,21 @@ body {
     background: #3a3a3a;
 }
 
-#display {
-  display: block;
+.display {
+  flex-flow: column nowrap;
   background: #0d0d0d;
   color: white;
-  font-size: 3rem;
-  text-align: right;
   padding: 20px;
-  border-bottom: 1px solid #333;
   min-height: 100px;
+  align-items: flex-end;
+}
+
+#display1 {
+  font-size: 1rem;
+}
+
+#display2 {
+  font-size: 3rem;
 }
 
 #equal {
