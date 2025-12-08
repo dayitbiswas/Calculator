@@ -40,11 +40,9 @@ function operate(op, a, b) {
 }
 
 let op = '';
-let opn = '';
 let a, b;
 let opflag = false;
 let eqflag = false;
-// let nums = [];
 
 const calc = document.querySelector("#calc");
 const display1 = document.querySelector('#display1');
@@ -92,11 +90,15 @@ calc.addEventListener("click", (e) => {
         display2.textContent = res;
       }
       op = btn.id;
-      opn = btn.textContent;
       opflag = true;
       eqflag = false;
       a = +display2.textContent;
       display1.textContent = display2.textContent + ' ' + btn.textContent;
+    } else {
+      op = btn.id;
+      opflag = true;
+      eqflag = false;
+      display1.textContent = display1.textContent.slice(0, -1) + ' ' + btn.textContent;
     }
   } else {
     if (opflag == false && eqflag == false) {
